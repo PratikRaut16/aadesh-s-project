@@ -1,0 +1,20 @@
+{% extends 'core/base.html' %}
+{% block title %}Login | SplitSaathi{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-copy">
+    <p class="eyebrow">Welcome back</p>
+    <h1>Apna hisaab continue karo.</h1>
+    <p>Groups, receipts, balances, and settlements are ready after login.</p>
+  </div>
+  <div class="form-card">
+    <h2>Login</h2>
+    <form method="post">
+      {% csrf_token %}
+      {% include 'core/_form.html' %}
+      <button class="button full" type="submit">Login</button>
+    </form>
+    <p class="form-foot"><a href="{% url 'password_reset' %}">Forgot password?</a> • <a href="{% url 'register' %}">Create account</a></p>
+  </div>
+</section>
+{% endblock %}

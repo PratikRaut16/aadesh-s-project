@@ -1,0 +1,43 @@
+{% extends 'core/base.html' %}
+{% block title %}SplitSaathi | Expense sharing{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Group expenses without confusion</p>
+    <h1>SplitSaathi</h1>
+    <p class="hero-text">Trips, flats, parties, office lunches - har shared expense ka clear hisaab, members, receipts, and balances ek jagah.</p>
+    <div class="hero-actions">
+      <a class="button" href="{% url 'register' %}">Start splitting</a>
+      <a class="button secondary" href="{% url 'login' %}">Login</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="phone-panel">
+      <div class="mini-header">
+        <span>Goa Trip 2026</span>
+        <strong>₹18,420</strong>
+      </div>
+      <div class="split-row"><span>Dinner</span><b>₹2,000</b></div>
+      <div class="split-row"><span>Cab to beach</span><b>₹1,250</b></div>
+      <div class="split-row"><span>Villa booking</span><b>₹12,000</b></div>
+      <div class="balance-line positive">Rahul gets ₹1,980</div>
+      <div class="balance-line negative">Adesh owes ₹740</div>
+    </div>
+  </div>
+</section>
+
+<section class="feature-band">
+  <div>
+    <strong>Groups</strong>
+    <span>Create, invite, add/remove members, admin controls.</span>
+  </div>
+  <div>
+    <strong>Expenses</strong>
+    <span>Paid by, participants, category, notes, receipt upload.</span>
+  </div>
+  <div>
+    <strong>Balances</strong>
+    <span>Automatic equal split and who-pays-whom settlement.</span>
+  </div>
+</section>
+{% endblock %}

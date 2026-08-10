@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+{% block title %}Group | SplitSaathi{% endblock %}
+{% block content %}
+<section class="form-page">
+  <div class="form-card">
+    <p class="eyebrow">Group management</p>
+    <h1>{% if object %}Edit group{% else %}Create group{% endif %}</h1>
+    <form method="post">
+      {% csrf_token %}
+      {% include 'core/_form.html' %}
+      <button class="button" type="submit">Save group</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

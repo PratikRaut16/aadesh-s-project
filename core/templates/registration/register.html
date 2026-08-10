@@ -1,0 +1,20 @@
+{% extends 'core/base.html' %}
+{% block title %}Register | SplitSaathi{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-copy">
+    <p class="eyebrow">New account</p>
+    <h1>Start splitting expenses cleanly.</h1>
+    <p>Create groups for trips, flats, events, or teams and invite members using a short code.</p>
+  </div>
+  <div class="form-card">
+    <h2>Create account</h2>
+    <form method="post">
+      {% csrf_token %}
+      {% include 'core/_form.html' %}
+      <button class="button full" type="submit">Register</button>
+    </form>
+    <p class="form-foot">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+  </div>
+</section>
+{% endblock %}

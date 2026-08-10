@@ -1,0 +1,18 @@
+{% extends 'core/base.html' %}
+{% block title %}Delete | SplitSaathi{% endblock %}
+{% block content %}
+<section class="form-page">
+  <div class="form-card">
+    <p class="eyebrow">Confirm action</p>
+    <h1>Delete {{ object }}</h1>
+    <p class="muted">This action cannot be undone.</p>
+    <form method="post">
+      {% csrf_token %}
+      <div class="split-actions">
+        <button class="button danger" type="submit">Delete</button>
+        <a class="button secondary" href="{{ cancel_url|default:'/' }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

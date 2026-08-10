@@ -1,0 +1,105 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ group.name }} | SplitSaathi{% endblock %}
+{% block content %}
+<section class="page-head compact">
+  <div>
+    <p class="eyebrow">Invite code <button class="copy-code" data-copy="{{ group.invite_code }}" type="button">{{ group.invite_code }}</button></p>
+    <h1>{{ group.name }}</h1>
+    <p class="muted">{{ group.description|default:'Shared expense group' }}</p>
+  </div>
+  <div class="head-actions">
+    <a class="button" href="{% url 'expense_create' group.pk %}">+ Add expense</a>
+    {% if is_admin %}
+      <a class="button secondary" href="{% url 'group_update' group.pk %}">Edit group</a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="content-grid">
+  <div>
+    <div class="section-title"><h2>Expense history</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Expense</th><th>Paid by</th><th>Participants</th><th>Date</th><th>Amount</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for expense in expenses %}
+            <tr>
+              <td>
+                <strong>{{ expense.title }}</strong>
+                <small>{{ expense.get_category_display }}{% if expense.receipt %} • receipt attached{% endif %}</small>
+              </td>
+              <td>{{ expense.paid_by.first_name|default:expense.paid_by.username }}</td>
+              <td>{{ expense.participants.count }}</td>
+              <td>{{ expense.date }}</td>
+              <td><strong>₹{{ expense.amount|floatformat:2 }}</strong></td>
+              <td class="row-actions">
+                <a href="{% url 'expense_update' expense.pk %}">Edit</a>
+                <form action="{% url 'expense_delete' expense.pk %}" method="post">
+                  {% csrf_token %}
+                  <button type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6" class="empty">No expenses yet. Add the first bill and SplitSaathi will calculate shares.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <aside class="side-panel stacked">
+    <div>
+      <h2>Members</h2>
+      {% for membership in members %}
+        <div class="member-row">
+          <span>{{ membership.user.first_name|default:membership.user.username }}</span>
+          <small>{{ membership.get_role_display }}</small>
+          {% if is_admin and membership.user != group.created_by %}
+            <form action="{% url 'remove_member' group.pk membership.user.pk %}" method="post">
+              {% csrf_token %}
+              <button class="text-danger" type="submit">Remove</button>
+            </form>
+          {% endif %}
+        </div>
+      {% endfor %}
+      {% if add_member_form %}
+        <form class="mini-form" action="{% url 'add_member' group.pk %}" method="post">
+          {% csrf_token %}
+          {{ add_member_form.member }}
+          <button class="button small" type="submit">Add</button>
+        </form>
+      {% endif %}
+    </div>
+
+    <div>
+      <h2>Balances</h2>
+      {% for row in balances %}
+        <div class="balance-row">
+          <span>{{ row.user.first_name|default:row.user.username }}</span>
+          {% if row.amount > 0 %}
+            <strong class="positive">gets ₹{{ row.amount_abs|floatformat:2 }}</strong>
+          {% elif row.amount < 0 %}
+            <strong class="negative">owes ₹{{ row.amount_abs|floatformat:2 }}</strong>
+          {% else %}
+            <strong>settled</strong>
+          {% endif %}
+        </div>
+      {% empty %}
+        <p class="muted">Balances appear after expenses are added.</p>
+      {% endfor %}
+    </div>
+
+    <div>
+      <h2>Suggested settlement</h2>
+      {% for debtor, creditor, amount in settlements %}
+        <div class="settlement">{{ debtor.first_name|default:debtor.username }} pays {{ creditor.first_name|default:creditor.username }} <b>₹{{ amount|floatformat:2 }}</b></div>
+      {% empty %}
+        <p class="muted">All clear for now.</p>
+      {% endfor %}
+    </div>
+  </aside>
+</section>
+{% endblock %}

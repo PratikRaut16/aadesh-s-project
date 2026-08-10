@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+{% block title %}Expense | SplitSaathi{% endblock %}
+{% block content %}
+<section class="form-page wide">
+  <div class="form-card">
+    <p class="eyebrow">{{ group.name }}</p>
+    <h1>{% if expense %}Edit expense{% else %}Add expense{% endif %}</h1>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% include 'core/_form.html' %}
+      <button class="button" type="submit">Save expense</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

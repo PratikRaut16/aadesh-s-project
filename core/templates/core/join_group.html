@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+{% block title %}Join Group | SplitSaathi{% endblock %}
+{% block content %}
+<section class="form-page">
+  <div class="form-card">
+    <p class="eyebrow">Invite code</p>
+    <h1>Join group</h1>
+    <form method="post">
+      {% csrf_token %}
+      {% include 'core/_form.html' %}
+      <button class="button" type="submit">Join now</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
